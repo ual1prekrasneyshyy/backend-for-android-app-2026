@@ -49,6 +49,6 @@ def delete_article(request, pk):
     try:
         article = Article.objects.get(id=pk)
         article.delete()
-        return Response("Article has been successfully deleted!", status=200)
+        return Response("Article has been successfully deleted!", status=204)
     except Article.DoesNotExist:
         return Response(status=404)
