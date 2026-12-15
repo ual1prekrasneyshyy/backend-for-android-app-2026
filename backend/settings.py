@@ -27,7 +27,7 @@ DEBUG = True
 
 ALLOWED_HOSTS = [
     'ual1.pythonanywhere.com',
-    # 'localhost'
+    'localhost'
 ]
 
 
