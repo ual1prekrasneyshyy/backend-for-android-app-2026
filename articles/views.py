@@ -7,7 +7,12 @@ from articles.serializers import ArticleSerializer
 
 @api_view(['GET'])
 def article_list(request):
-    articles = Article.objects.all()
+    ttl = request.GET.get('ttl')
+
+    if ttl:
+        articles = Article.objects.filter(title__icontains=ttl)
+    else:
+        articles = Article.objects.all()
     serializer = ArticleSerializer(articles, many=True)
     return Response(serializer.data)
 
